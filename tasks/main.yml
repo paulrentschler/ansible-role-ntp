@@ -7,15 +7,6 @@
   tags:
     - always
 
-- name: update NTP package for Ubuntu 26+
-  set_fact: __ntp_package=openntpd
-
-- name: update NTP daemon for Ubuntu 26+
-  set_fact: __ntp_daemon=openntpd
-  when: ansible_distribution=="Ubuntu" and ansible_distribution_major_version|int >= 26
-  tags:
-    - always
-
 - name: ensure NTP daemon is installed
   ansible.builtin.package:
     name: "{{ __ntp_package }}"
