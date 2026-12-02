@@ -6,6 +6,11 @@ __ntp_daemon: ntp
 __ntp_package: ntp
 
 
+# Config file variables
+__ntp_config_file: /etc/ntp.conf
+__ntp_config_template: ntp.conf.j2
+
+
 # Define additional NTP servers
 ntp_additional_servers: []
 

@@ -1,6 +1,21 @@
 ---
 # Install and configure the NTP deamon
 
+- name: update settings for Ubuntu 26+
+  include_vars: "Ubuntu26.yml"
+  when: ansible_distribution=="Ubuntu" and ansible_distribution_major_version|int >= 26
+  tags:
+    - always
+
+- name: update NTP package for Ubuntu 26+
+  set_fact: __ntp_package=openntpd
+
+- name: update NTP daemon for Ubuntu 26+
+  set_fact: __ntp_daemon=openntpd
+  when: ansible_distribution=="Ubuntu" and ansible_distribution_major_version|int >= 26
+  tags:
+    - always
+
 - name: ensure NTP daemon is installed
   ansible.builtin.package:
     name: "{{ __ntp_package }}"
@@ -10,8 +25,8 @@
 
 - name: configure the NTP daemon
   ansible.builtin.template:
-    src: ntp.conf.j2
-    dest: /etc/ntp.conf
+    src: "{{ __ntp_config_template }}"
+    dest: "{{ __ntp_config_file }}"
   become: yes
   notify:
     - restart ntp
@@ -20,7 +35,7 @@
 
 - name: ensure NTP is running and enabled
   ansible.builtin.service:
-    name: ntp
+    name: "{{ __ntp_daemon }}"
     state: started
     enabled: yes
   become: yes

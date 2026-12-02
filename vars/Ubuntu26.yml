@@ -1,0 +1,12 @@
+---
+# NTP daemon related variables for Ubuntu 26.04+
+
+# Updated variables defining the package and daemon name
+__ntp_daemon: openntpd
+__ntp_package: openntpd
+
+
+# Config file variables
+__ntp_config_file: /etc/openntpd/ntpd.conf
+__ntp_config_template: ntpd.conf.j2
+
